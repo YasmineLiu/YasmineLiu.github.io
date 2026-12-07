@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+---
+<Base title="文章 · 刘亚欣">
+  <h1>文章</h1>
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <time>{fmt(post.data.pubDate)}</time>
+        <a class="post-title" href={`/blog/${post.id.replace(/\.md$/, '')}/`}>{post.data.title}</a>
+        {post.data.description && <p class="post-desc">{post.data.description}</p>}
+      </li>
+    ))}
+  </ul>
+</Base>

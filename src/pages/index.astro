@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const projects = [
+  {
+    name: '求职 Agent',
+    desc: '自动采集 AI 产品岗位 JD、按简历打匹配分、生成投递记录。把求职的信息流交给 Agent 管理。',
+    tags: ['Agent', '自动化', '在用'],
+  },
+  {
+    name: '视频成片评估实验',
+    desc: '用 AI 评估短视频成片质量的实验方案：参照图 + 人工审核的流程设计与测试。',
+    tags: ['AI 评估', '视频', '实验'],
+  },
+  {
+    name: 'finance-crawler',
+    desc: '按信源白名单抓取政策与产业新闻，服务财经视频选题的日常信息输入。',
+    tags: ['爬虫', '信息源', '在用'],
+  },
+  {
+    name: 'visual-coding-watch',
+    desc: '每周定时观测 visual coding 工具生态的变化，积累趋势分析。',
+    tags: ['观测', '持续进行'],
+  },
+];
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+---
+<Base title="刘亚欣 · 个人网站">
+  <section class="hero">
+    <h1>刘亚欣</h1>
+    <p class="tagline">AI 产品经理（转岗中）</p>
+    <p>
+      我正在从业务侧转岗 AI 产品经理，过程中用 AI 工具搭了一些解决自己问题的小东西。
+      这个网站是我的公开记录：在做的项目放在这里，想清楚的事情写成文章。
+    </p>
+    <!-- TODO: 联系方式（邮箱）确定后加在这里 -->
+  </section>
+
+  <section>
+    <h2>在做的事</h2>
+    <ul class="project-list">
+      {projects.map((p) => (
+        <li>
+          <h3>{p.name}</h3>
+          <p>{p.desc}</p>
+          <div class="tags">
+            {p.tags.map((t) => (
+              <span class="tag">{t}</span>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>最近文章</h2>
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li>
+          <time>{fmt(post.data.pubDate)}</time>
+          <a class="post-title" href={`/blog/${post.id.replace(/\.md$/, '')}/`}>{post.data.title}</a>
+          {post.data.description && <p class="post-desc">{post.data.description}</p>}
+        </li>
+      ))}
+    </ul>
+    <p><a href="/blog">全部文章 →</a></p>
+  </section>
+</Base>
