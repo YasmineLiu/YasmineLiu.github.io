@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>财经视频生产智能体 · 刘亚欣</title>
+<meta name="description" content="一项面向媒体编辑的财经视频生产 POC。了解如何从文稿规划镜头、按画面用途选材、评估视频模型，及让智能体自动核查与修正画面。">
+<meta name="theme-color" content="#f7f7f0">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23103e36'/%3E%3Cpath d='M10 9v22M16 13v14M22 10l12 10-12 10z' fill='%23edc16b' stroke='%23edc16b' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f7f7f0;--ink:#122e2a;--m:#52645f;--line:#d3dcd3;--a:#0c6454;--d:#0d3933;--gold:#edc16b;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:32px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.77 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{cursor:pointer;border:0;color:inherit;background:none;font:inherit;padding:0}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c38d33;outline-offset:5px}button:hover,a:hover{color:var(--a)}svg{display:block}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.26;text-wrap:balance}p{color:var(--m);text-wrap:pretty}strong{color:var(--ink);font-weight:650}
+.wrap{width:min(1160px,89%);margin:auto}.row{display:flex;align-items:center;justify-content:space-between}.mono,.eyebrow{font-family:var(--mono);font-variant-numeric:tabular-nums}header .wrap{height:80px;border-bottom:1px solid var(--line)}.home,.nav,.go,.eyebrow,.brand{display:flex;align-items:center}.home{gap:11px;font-size:17px;font-weight:680}.home small{font-size:13px;color:var(--m);font-weight:450}.nav{gap:32px;font-size:14px;font-weight:540}.brand{background:var(--d);border-radius:9px;height:35px;width:35px;justify-content:center;color:var(--gold)}.nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero{display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;gap:5%;padding:clamp(50px,5.5vw,84px) 0 58px}.eyebrow{gap:10px;font-size:12px;letter-spacing:.13em;color:var(--a);font-weight:600}.eyebrow:before{content:"";width:26px;border-top:2px solid currentColor}h1{font-size:clamp(46px,5.4vw,77px);line-height:1.08;letter-spacing:-.052em;margin:23px 0;font-weight:750}h1 span{color:var(--a)}.lead{max-width:28em;line-height:1.85;font-size:clamp(16px,1.27vw,18px)}.meta{color:var(--m);font-size:14px;margin:20px 0 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.meta i{border-left:1px solid #acbab0;height:14px}.go{margin-top:26px;width:max-content;gap:22px;padding:11px 21px;background:var(--d);color:white;border-radius:30px;font-weight:530;font-size:14px}.go:hover{color:white;background:var(--a)}
+.board{background:#092a26;border-radius:16px;padding:10px;color:#f9f8e8;box-shadow:0 24px 45px -26px #123d3555;overflow:hidden}.board .row{padding:5px 10px 13px;gap:8px}.board .mono{font-size:11px;color:#b6c9bf;letter-spacing:.08em}.board .key{display:flex;gap:8px;align-items:center;font-size:12px;color:#ecf4f0}.key:before{background:var(--gold);content:"";border-radius:50%;width:6px;height:6px}.frame{overflow:hidden;border-radius:8px;aspect-ratio:16/9;position:relative;isolation:isolate;background:#13453e}.frame svg{width:100%;height:100%}.shot{position:absolute;inset:0}.shot[hidden]{display:none}.frame-caption{position:absolute;bottom:0;left:0;right:0;padding:9% 4% 5%;background:linear-gradient(transparent,#031f1fe6);text-align:center;font-size:clamp(14px,1.23vw,18px);color:#fff;font-weight:550;text-shadow:0 2px 4px #000}.board-nav{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 2px 1px;gap:6px}.board-nav button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;padding:10px 0;color:#caddd3;background:#163d36;font-weight:520;font-size:14px}.board-nav .mono{color:inherit;opacity:.8}.board-nav button[aria-pressed=true]{color:#102e29;background:#eed095}.board-nav button:hover{box-shadow:inset 0 0 0 1px #eed095}.board-cap{font-size:12px;color:var(--m);margin:12px 2px 0;text-align:center}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;border-block:1px solid #b2c5bb;padding:27px 0}.metric{padding:0 10%}.metric:first-child{padding-left:0}.metric+.metric{border-left:1px solid var(--line)}.metric small{display:block;color:var(--m);font-size:13px}.metric b{display:block;line-height:1.18;font-size:clamp(36px,4vw,55px);letter-spacing:-.06em;font-variant-numeric:tabular-nums;font-weight:550;margin-bottom:7px}.metric b em{font-style:normal;color:var(--a);font-weight:400;font-size:.76em;vertical-align:10%}.metric p{font-size:16px;font-weight:620;color:var(--ink)}
+.part{display:grid;grid-template-columns:30% 1fr;gap:6%;padding:74px 0;border-bottom:1px solid var(--line)}.part h2{font-size:clamp(29px,2.7vw,39px);margin:16px 0 16px;letter-spacing:-.04em}.part h3{font-size:18px;margin-bottom:8px}.part p+p{margin-top:14px}.part .kicker{font-size:14px;font-weight:650;color:var(--a)}.body>p:first-child{font-size:18px;color:#203d36;line-height:1.8}.num{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--a)}.rows{margin:26px 0 2px}.rule{display:grid;grid-template-columns:30px minmax(108px, .35fr) 1fr;gap:13px;border-top:1px solid var(--line);padding:16px 0;align-items:baseline}.rule p{font-size:15px;line-height:1.7}.rule:last-child{padding-bottom:0}.note{font-size:13px;line-height:1.7;color:var(--m);margin-top:16px}.emphasis{border-left:3px solid var(--a);padding:1px 0 1px 18px;margin-top:24px}
+.eval{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fffef9}.eval div{padding:19px 12%}.eval div+div{border-left:1px solid var(--line)}.eval div:last-child{background:#dcece2}.eval b{font-size:38px;font-weight:560;line-height:1.35;display:block}.eval p{font-size:14px}.eval small{font-size:12px;color:var(--m)}
+.dark{background:var(--d);color:#faf8ef}.dark .part{border:0}.dark p,.dark small{color:#c2d6cd}.dark .eyebrow,.dark .num{color:var(--gold)}.dark h2{color:white}.dark .body>p:first-child,.dark strong{color:#f5f7ef}.rates{margin:26px 0 16px;border-block:1px solid #477068;padding:19px 0 22px}.chartRow{display:grid;grid-template-columns:155px 1fr 76px;align-items:center;gap:12px;margin-top:16px;font-size:14px;line-height:1.3}.chartRow strong{text-align:right;font:600 16px var(--mono)}.track{height:12px;background:#284f47;overflow:hidden;border-radius:2px}.bar{height:100%;background:#91c9b1}.bar.gold{background:var(--gold)}.chartTitle{font-size:14px;font-weight:600;gap:8px;flex-wrap:wrap}.chartTitle small{font-weight:400;font-size:12px}
+.scenes{display:flex;gap:6px;flex-wrap:wrap;margin-top:24px}.scenes button{border:1px solid #679083;color:#daf0e5;padding:6px 13px;border-radius:50px;font-size:13px}.scenes button:hover{border-color:#f4d59b}.scenes [aria-pressed=true]{background:#edcf93;border-color:#edcf93;color:#12352c}.verdict{min-height:3.8em;font-size:15px;padding-top:14px}.steps{list-style:none;padding:0;margin:25px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.steps li{position:relative;padding:13px 0;border-top:2px solid var(--a);font-size:15px}.steps b{display:block;font-weight:640;color:var(--ink);margin:3px 0 4px}.steps p{font-size:14px;line-height:1.65}.steps li:after{content:'→';color:var(--a);position:absolute;right:1px;top:9px}.steps li:last-child:after{content:'✓'}
+details{border-block:1px solid var(--line);padding:13px 0;margin-top:20px}summary{font-size:15px;list-style:none;font-weight:620;display:flex;justify-content:space-between;align-items:center;cursor:pointer}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:20px var(--mono)}details[open] summary:after{content:'−'}details p{font-size:14px;padding-top:12px}
+footer{padding:34px 0 42px}.foot{font-size:13px;color:var(--m);gap:22px}.foot a{white-space:nowrap;font-weight:630}.muted{color:#6d8279}
+@media(max-width:950px){.wrap{width:90%}.hero{gap:4%;grid-template-columns:.88fr 1.12fr}.board-nav button{font-size:13px;gap:5px}.part{grid-template-columns:31% 1fr;gap:5%;padding:54px 0}.metric{padding:0 7%}.steps{grid-template-columns:1fr 1fr;gap:8px 24px}.chartRow{grid-template-columns:133px 1fr 72px}.nav{gap:18px}}
+@media(max-width:760px){.wrap{width:89%}header .wrap{height:66px}.home{font-size:16px;gap:8px}.home small,.nav a:not(:last-child){display:none}.nav{font-size:13px}.hero,.part{display:block}.hero{padding:38px 0 32px}h1{font-size:clamp(44px,11vw,61px);margin:16px 0;line-height:1.13}.lead{max-width:none;font-size:16px}.meta{margin-top:14px;gap:11px;font-size:13px}.go{display:none}.movie{margin-top:28px}.board{padding:7px;border-radius:12px}.board .row{padding:3px 6px 9px}.board-nav{gap:5px;margin:7px 0 0}.board-nav button{padding:8px 0;font-size:12px;gap:3px}.board-nav .mono{font-size:10px}.board-cap{font-size:12px}.metrics{padding:22px 0;gap:0}.metric{padding:0 9px}.metric:last-child{padding-right:0}.metric b{font-size:clamp(26px,6.7vw,38px);letter-spacing:-.07em}.metric small{font-size:11px}.metric p{font-size:13px}.part{padding:42px 0}.part h2{margin:10px 0;font-size:29px}.part h2 br{display:none}.body{margin-top:22px}.body>p:first-child{font-size:16px}.rule{grid-template-columns:22px 1fr;gap:2px 9px}.rule p{grid-column:2;font-size:14px}.eval div{padding:12px 9px}.eval b{font-size:30px}.eval p{font-size:12px}.eval small{font-size:11px}.chartRow{grid-template-columns:115px 1fr 58px;font-size:12px;gap:8px}.chartRow strong{font-size:14px}.chartTitle{font-size:13px}.chartTitle small{font-size:11px}.scenes{display:grid;grid-template-columns:1fr 1fr}.steps{margin-bottom:12px}.foot{align-items:start;font-size:12px}.board-cap{line-height:1.5}.eyebrow{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,.go,footer,.scenes{display:none}.wrap{width:100%}.part,.hero{padding:22px 0;break-inside:avoid}.dark,.board,.eval{print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero{display:grid}body{font-size:12px}.part p,.body>p:first-child{font-size:12px}.part h2{font-size:24px}.part h2 br{display:none}h1{font-size:38px}.metrics{padding:14px 0;break-inside:avoid}}
+@media(max-width:760px){.frame-caption{font-size:clamp(12px,3.4vw,15px);padding-bottom:4%}.chartTitle small{display:block}.metric p{font-size:clamp(12px,3.1vw,14px)}.metric small{font-size:11px}.board .mono{letter-spacing:.04em}.foot{gap:13px}}</style>
+</head>
+<body id="top">
+<header>
+<div class="wrap row">
+<a class="home" href="https://yasmineliu.github.io/" aria-label="刘亚欣的个人主页"><span class="brand"><svg viewBox="0 0 28 28" width="25" height="25" aria-hidden="true"><path stroke="currentColor" stroke-width="2.3" d="M4 5v18M9 8v12"/><path fill="currentColor" d="M14 5v18l12-9z"/></svg></span>刘亚欣<small> / AI 产品作品集</small></a>
+<nav class="nav" aria-label="项目章节"><a href="#strategy">选材策略</a><a href="#models">模型选型</a><a href="#evaluation">效果评测</a><a href="#agent">Agent 质检</a><a href="#results">交付结果 ↓</a></nav>
+</div>
+</header>
+<main>
+<div class="wrap">
+<div class="hero">
+<div>
+<div class="eyebrow">PRODUCT CASE &nbsp; / &nbsp; 2026.05 — 07</div>
+<h1>财经视频<br><span>生产智能体</span></h1>
+<p class="lead">我为媒体客户开发了一套视频工作台。编辑输入财经稿件，智能体自动配画面、做图表、检查并修正错配。编辑可以逐镜修改，保留自己的选材。</p>
+<div class="meta"><strong>产品负责人 · 独立开发</strong><i></i><span>已完成 POC 交付</span></div>
+<a class="go" href="#strategy">查看产品决策 <span aria-hidden="true">↓</span></a>
+</div>
+<figure class="movie" aria-label="财经稿件如何配画面，原创分镜示意">
+<div class="board">
+<div class="row"><span class="key">分镜演示</span><span class="mono" id="idx">SHOT 01 / 03</span></div>
+<div class="frame" aria-live="polite">
+<div class="shot" id="example0" role="img" aria-label="行业空镜示意，夕阳下的港口与起重机"><svg viewBox="0 0 800 450" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1=".3" y1="0" x2=".72" y2=".96"><stop stop-color="#1b5155"/><stop offset=".32" stop-color="#55827c"/><stop offset=".58" stop-color="#f1c780"/><stop offset="1" stop-color="#d78b4c"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#7f9983"/><stop offset="1" stop-color="#0c3d3c"/></linearGradient>
+<linearGradient id="gleam" x2="1" y2="0"><stop stop-color="#ffd490" stop-opacity="0"/><stop offset=".53" stop-color="#ffdd9b"/><stop offset="1" stop-color="#fac57d" stop-opacity="0"/></linearGradient>
+<linearGradient id="shine" x1=".25" y1=".2" x2=".85" y2="1"><stop stop-color="#fff4bf"/><stop offset="1" stop-color="#ffb966"/></linearGradient>
+<pattern id="windows" width="11" height="9" patternUnits="userSpaceOnUse"><path stroke="#a7b8a1" stroke-opacity=".43" stroke-width="3" d="M0 3h6"/></pattern>
+<pattern id="amber" width="31" height="43" patternUnits="userSpaceOnUse"><path stroke="#ffe8a0" stroke-opacity=".88" stroke-width="2.5" d="M3 11h6 M16 31h9 M6 38h4 M24 3h5"/></pattern>
+<pattern id="glass" width="8" height="10" patternUnits="userSpaceOnUse"><path d="M1 0v10" stroke="#99b9a5" opacity=".3"/></pattern>
+<filter id="dust"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="crane" fill="none" stroke-width="4"><path d="M3 300l12-57h29l15 57M16 290h32M30 243v-40l16 40M-15 240h79l80-68M-14 240l45-37 113-31" /><path stroke-width="1.3" d="M140 176v40m-5-36v36m2 0v7M-16 235h78l82-66M14 246l27 38m3-38-25 38"/><rect width="23" height="9" x="-9" y="234" fill="currentColor"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v450H0z"/>
+<circle fill="url(#shine)" cx="576" cy="193" r="91"/>
+<path d="M365 129h294l-159 6zm85 62h245l-85 3zm-133-73h231l-166 6zm250 29h258l-180 5zM20 68h350l-130 6z" fill="#fbf3d6" opacity=".24"/>
+<path fill="#6e8272" opacity=".48" d="M0 212 135 185 198 208 279 216 352 234 461 211 535 230 594 233 663 221 745 185 800 169V330H0Z"/>
+<path fill="#50746a" d="M222 302v-60h68v-13h23v6h24v17h21v-31h27v41h18v-11h46v-9h12v-5h21v38h9v-15h29v6h48v-14h22v22h22v-39h19v-2h19v33h9v-21h31v-28h68v35h42v78z" opacity=".65"/>
+<g stroke="#1e5450" color="#1e5450" opacity=".93"><use href="#crane" transform="translate(373 49) scale(.83)"/><use href="#crane" transform="translate(477 105) scale(.65)"/><use href="#crane" transform="translate(536 165) scale(.45)"/><use href="#crane" transform="translate(673 85) scale(.73)"/></g>
+<path fill="#214d48" d="M0 293h371v-17h20v8h85v-5h42v15h52v-10h79v-8h20v4h65v-30h66v95H0z"/>
+<path d="M0 308h800v142H0z" fill="url(#sea)"/><path fill="url(#gleam)" d="M460 309h208l124 138H327Z" opacity=".82"/>
+<g stroke="#f6dfad" opacity=".62" stroke-width="2"><path d="M127 312h217m27 0h327m-229 6h125m-34 4h104m-135 6h92m-121 5h53m-41 7h164m-204 7h82m-187 8h141m-53 4h179m-33 8h109m-167 7h85m-135 7h101m105 5h209M91 344h126m47-14h101"/></g>
+<path d="M489 327h36l8-7h58l-9 10h-90Z" fill="#123d38"/><path d="M500 316h12v9h-12zm-3 3h20v6h-20z" fill="#eff0cf"/><path stroke="#1a4541" d="M504 307v10"/>
+<path fill="#183e40" d="M0 146h30v19h14v32h48v65h90v-76h34v12h26v65h10v-79h45v42h25v13h13v14h48v49H0z"/>
+<path fill="#113937" d="M272 306V160l38-15 29 15v146z"/><path d="M310 145v161h29V160z" fill="#d1aa6e" opacity=".68"/><path d="M273 166h64v129h-64z" fill="url(#glass)"/>
+<path fill="#123638" d="M35 326V83l76-31 49 33v241Z"/><path d="M111 52v264l49-9V85Z" fill="#d3a966" opacity=".8"/><path d="M41 89v234h65V64Z" fill="url(#glass)"/><path d="M46 101h60v124H46Z" fill="url(#amber)"/>
+<path fill="#0e3336" d="M136 310V124l33-12v-12l52-14v12l25 9v203Z"/><path d="M221 99v209h25V107z" fill="#927d55"/><path fill="url(#windows)" d="M142 129v165h74V105Z"/><path d="M143 133h70v162h-70z" fill="url(#amber)"/>
+<path d="M0 229h66v23h28v-47h76v17h23v54h64v9h78v19l55 7v9l-169 14H0Z" fill="#092d30"/>
+<path d="M0 247h58v75H0zm101-29h63v64h-63zm-2 81h137v20H99z" fill="url(#windows)" opacity=".8"/>
+<path d="M0 329h285l-29 7-256 22zM800 239l-57 14v36h-33v25l-123 66h213Z" fill="#0b3533"/>
+<path d="M793 252h-40v53h40z" fill="url(#amber)"/>
+<path d="M0 0h800v450H0z" filter="url(#dust)" opacity=".12" style="mix-blend-mode:soft-light"/>
+</svg><p class="frame-caption">货轮靠岸，沿海港口迎来运输旺季。</p></div>
+<div class="shot" id="example1" role="img" hidden aria-label="演示数据，四季度吞吐量指数依次为100、110、120、140"><svg viewBox="0 0 800 450" aria-hidden="true">
+<defs><linearGradient id="chart-bg" x2=".92" y2=".85"><stop stop-color="#18544e"/><stop offset="1" stop-color="#072a2b"/></linearGradient><pattern id="grid" patternUnits="userSpaceOnUse" width="40" height="40"><path d="M0 40V0H40" fill="none" stroke="#fff" opacity=".06"/></pattern></defs>
+<path fill="url(#chart-bg)" d="M0 0h800v450H0z"/><path fill="url(#grid)" d="M0 0h800v450H0z"/>
+<g font-family="sans-serif" transform="translate(24 0) scale(.94 .9)"><text x="60" y="71" font-size="29" fill="#fbf3dc" font-weight="bold">港口吞吐量指数</text><text x="738" y="68" font-size="20" text-anchor="end" fill="#b8d4c7">演示数据</text>
+<path d="M68 139h664M68 205h664M68 271h664" stroke="#fff" opacity=".16" stroke-dasharray="4 6"/>
+<path d="M68 336h664" stroke="#9cbaac" stroke-width="2"/>
+<g fill="#7eb9a5"><rect x="112" y="175" width="94" height="160" rx="4"/><rect x="273" y="159" width="94" height="176" rx="4"/><rect x="434" y="143" width="94" height="192" rx="4"/></g>
+<rect x="595" y="111" width="94" height="224" rx="4" fill="#f1c26d"/>
+<g text-anchor="middle" font-size="25" fill="#f8f1da"><text x="159" y="160">100</text><text x="320" y="144">110</text><text x="481" y="128">120</text><text x="642" y="96" fill="#f5cc76">140</text></g>
+<g text-anchor="middle" font-size="19" fill="#c5ddd5"><text x="159" y="363">Q1</text><text x="320" y="363">Q2</text><text x="481" y="363">Q3</text><text x="642" y="363">Q4</text></g>
+</g></svg><p class="frame-caption">全年指数从 100 升至 140。</p></div>
+<div class="shot" id="example2" role="img" hidden aria-label="抽象概念示意，三摞逐步升高的金币"><svg viewBox="0 0 800 450" aria-hidden="true"><defs>
+<radialGradient id="coinBg" cx=".6" cy=".6" r=".85"><stop stop-color="#3f7266"/><stop offset="1" stop-color="#092d2b"/></radialGradient>
+<linearGradient id="gold"><stop stop-color="#8b5c2e"/><stop offset=".15" stop-color="#ddb36b"/><stop offset=".3" stop-color="#885222"/><stop offset=".64" stop-color="#f1cd83"/><stop offset=".78" stop-color="#fff2b3"/><stop offset="1" stop-color="#926633"/></linearGradient>
+<linearGradient id="coin-top" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff4ce"/><stop offset="1" stop-color="#e7b25f"/></linearGradient>
+<g id="coin"><path d="M-110 0v18a110 30 0 0 0 220 0V0Z" fill="url(#gold)" stroke="#68451c" stroke-width="1"/><ellipse rx="110" ry="30" fill="url(#coin-top)" stroke="#ffe7ae" stroke-width="2"/></g>
+</defs>
+<path fill="url(#coinBg)" d="M0 0h800v450H0z"/>
+<g fill="none" stroke="#83aa8f" opacity=".3"><circle cx="406" cy="240" r="199"/><circle cx="406" cy="240" r="220"/><circle cx="406" cy="240" r="242"/><path d="M0 84h800M0 172h800M0 260h800M0 348h800M100 0v450M700 0v450" stroke-dasharray="3 7"/></g><ellipse fill="#062824" opacity=".8" cx="417" cy="355" rx="332" ry="40"/>
+<path d="M66 210 207 136 305 157 455 68 532 84 718 22" fill="none" stroke="#efd291" stroke-width="3"/><g fill="#f7d991"><circle cx="207" cy="136" r="6"/><circle cx="305" cy="157" r="6"/><circle cx="455" cy="68" r="6"/><circle cx="532" cy="84" r="6"/></g>
+<g transform="translate(609,297) scale(0.8727272727272727)"><use href="#coin" y="0"/><use href="#coin" y="-20"/><use href="#coin" y="-40"/><use href="#coin" y="-60"/><use href="#coin" y="-80"/><use href="#coin" y="-100"/><use href="#coin" y="-120"/><use href="#coin" y="-140"/><use href="#coin" y="-160"/><use href="#coin" y="-180"/><use href="#coin" y="-200"/><use href="#coin" y="-220"/><use href="#coin" y="-240"/><ellipse rx="96" ry="24" cy="-240" fill="none" stroke="#b67a2e" stroke-width="2"/><text x="0" y="-226" transform="translate(0,-144) scale(1 .4)" text-anchor="middle" font-family="Georgia,serif" font-size="84" fill="#bc8838">¥</text></g><g transform="translate(402,327) scale(0.990909090909091)"><use href="#coin" y="0"/><use href="#coin" y="-20"/><use href="#coin" y="-40"/><use href="#coin" y="-60"/><use href="#coin" y="-80"/><use href="#coin" y="-100"/><use href="#coin" y="-120"/><use href="#coin" y="-140"/><use href="#coin" y="-160"/><ellipse rx="96" ry="24" cy="-160" fill="none" stroke="#b67a2e" stroke-width="2"/><text x="0" y="-146" transform="translate(0,-96) scale(1 .4)" text-anchor="middle" font-family="Georgia,serif" font-size="84" fill="#bc8838">¥</text></g><g transform="translate(197,316) scale(0.9181818181818182)"><use href="#coin" y="0"/><use href="#coin" y="-20"/><use href="#coin" y="-40"/><use href="#coin" y="-60"/><use href="#coin" y="-80"/><ellipse rx="96" ry="24" cy="-80" fill="none" stroke="#b67a2e" stroke-width="2"/><text x="0" y="-66" transform="translate(0,-48) scale(1 .4)" text-anchor="middle" font-family="Georgia,serif" font-size="84" fill="#bc8838">¥</text></g></svg><p class="frame-caption">周转加快，资金也有了更多积累。</p></div>
+</div>
+<div class="board-nav" role="group" aria-label="切换示意镜头">
+<button type="button" aria-pressed="true" aria-controls="example0"><span class="mono">01</span>行业空镜</button>
+<button type="button" aria-pressed="false" aria-controls="example1"><span class="mono">02</span>数据图表</button>
+<button type="button" aria-pressed="false" aria-controls="example2"><span class="mono">03</span>概念表达</button>
+</div></div>
+<figcaption class="board-cap">点选镜头查看不同配图方式。文稿、数字与插图均为演示用。</figcaption>
+</figure>
+</div>
+<div class="metrics" aria-label="项目结果">
+<div class="metric"><b>6 <em>/</em> 6</b><p>文稿自动出片</p><small>内部测试 · 无人工干预</small></div>
+<div class="metric"><b>5 <em>→</em> 0</b><p>镜头规划严重错误</p><small>同批 54 镜 · 两轮迭代</small></div>
+<div class="metric"><b>8 <em>→</em> 1</b><p>待修复镜头</p><small>单片专项测试 · 一轮修复</small></div>
+</div>
+<section id="strategy" class="part">
+<div><div class="eyebrow">01 / EDITORIAL</div><h2>讲到一句话，<br>该配什么画面？</h2><p>把编辑的选材判断变成可执行的规则。</p></div>
+<div class="body">
+<p>客户提供了参考账号。我将样片自动切镜，逐镜对齐口播和关键帧，发现财经解说里，画面和每个词的对应关系往往很弱。真正决定选材的是<strong>这个镜头要帮观众确认什么</strong>。</p>
+<p>我参考 2,874 条历史镜头样本校准口播时长估算，又对照一条 80 镜视频的初选和人工定稿，复盘其中选材有明显变化的 28 个镜头。客户认可了按镜头用途分配素材的方案。</p>
+<div class="rows">
+<div class="rule"><span class="num">A</span><strong>事实要可核对</strong><p>涉及具体企业、人物或公告，优先检索真实素材。结合行业和主体信息排除同名品牌，避免让生成画面冒充事实。</p></div>
+<div class="rule"><span class="num">B</span><strong>观点看上下文</strong><p>解说行业走势时，用同主题的实拍空镜承接。优先复用素材库，再搜索外部视频，控制整片的画面重复。</p></div>
+<div class="rule"><span class="num">C</span><strong>概念用画面解释</strong><p>抽象关系难以直接检索时，先设计可见的动作或变化，再生成候选画面。视觉模型检查画面能否传达原意。</p></div>
+<div class="rule"><span class="num">D</span><strong>数字回查原稿</strong><p>将趋势、排名、占比等整理为 7 种图表模板。金额和百分比回查口播原文，发现偏差时回填原值或重新提取。</p></div>
+</div>
+</div>
+</section>
+</div>
+<section class="dark" id="models">
+<div class="wrap part">
+<div><div class="eyebrow">02 / MODEL SELECTION</div><h2>同样是 1080p，<br>何时值得多花钱？</h2><p>4 类场景，3 档配置，12 条样片。</p></div>
+<div class="body">
+<p>我用相同提示词对照 Seedance 的三档配置，比较清晰度、运动流畅度、真实感、语义还原与复杂指令遵循。同为 1080p，较高档位的单位生成成本约为均衡档的 <strong>6.4 倍</strong>。</p>
+<figure class="rates">
+<figcaption class="chartTitle row"><span>每秒生成成本相对值</span><small>以 1.5 Pro · 1080p 为 1 倍</small></figcaption>
+<div class="chartRow"><span>1.5 Pro · 720p</span><div class="track"><div class="bar" style="width:6.9%"></div></div><strong>0.44×</strong></div>
+<div class="chartRow"><span>1.5 Pro · 1080p</span><div class="track"><div class="bar" style="width:15.7%"></div></div><strong>1.00×</strong></div>
+<div class="chartRow"><span>2.0 · 1080p</span><div class="track"><div class="bar gold" style="width:100%"></div></div><strong>6.38×</strong></div>
+<p class="note">按项目测试时的无声视频生成计价折算，仅比较视频生成环节。2.0 复用既有样片，1.5 Pro 两档另生成 8 条样片。</p>
+</figure>
+<h3>换一个场景，看看选型依据</h3>
+<div class="scenes" role="group" aria-label="切换评测场景">
+<button type="button" aria-pressed="true">写实航拍</button>
+<button type="button" aria-pressed="false">抽象隐喻</button>
+<button type="button" aria-pressed="false">角色动作</button>
+<button type="button" aria-pressed="false">数量与构图</button>
+</div>
+<p class="verdict" id="finding" aria-live="polite">写实航拍的三档差距最小。720p 可用于过渡镜头，1.5 Pro 的 1080p 版本能保留更多远景细节。</p>
+<p class="note">产品支持整片选择经济、均衡或高画质档，并预估生成预算。以上结论是本次小样本观察，按镜头分别选档是后续建议。</p>
+</div></div></section>
+<div class="wrap">
+<section class="part" id="evaluation">
+<div><div class="eyebrow">03 / EVALUATION</div><h2>把“动画太多”<br>变成可复测的问题</h2><p>一篇稿件，54 个镜头，先定义什么算错。</p></div>
+<div class="body">
+<p>初版把官方引述、过渡反问都做成了概念动画。我为每镜标注首选画面、可接受类型、真实性要求和错误程度，让程序逐项比对模型规划与编辑判断。</p>
+<div class="eval" aria-label="54镜固定样本中的严重错误数量">
+<div><small>初版</small><b>5</b><p>处严重错误</p></div>
+<div><small>第一轮</small><b>1</b><p>处严重错误</p></div>
+<div><small>第二轮</small><b>0</b><p>处严重错误</p></div>
+</div>
+<div class="rows">
+<div class="rule"><span class="num">01</span><strong>调整判断顺序</strong><p>在提示词中让可检索事实、品牌和数据优先匹配。即使一句话很像金句，来自官方声明时依然优先展示真实出处。</p></div>
+<div class="rule"><span class="num">02</span><strong>限制动画使用</strong><p>为概念卡限定适用条件，让纯过渡反问配行业空镜。核对新增误判，保留允许多种合理选择的镜头。</p></div>
+</div>
+<div class="emphasis"><p>同一批镜头用于调试与复测，其中 26 镜接受多种画面类型。我又用新闻解读、热点评论、政策金融、教程和人物故事五种体裁检查规则能否迁移。上方结果仅对应这 54 镜。</p></div>
+</div>
+</section>
+<section class="part" id="agent">
+<div><div class="eyebrow">04 / AGENT</div><h2>审片发现错误后，<br>谁负责改回来？</h2><p>从编辑逐镜排查，到智能体定向返修。</p></div>
+<div class="body">
+<p>第一版工作台能把稿件做成片，但编辑仍要找出跑题的镜头、重搜素材、重新合成。我把平台能力封装成 <strong>9 个工具</strong>，将确定的制作步骤交给程序，让智能体根据质检结果决定哪一镜需要返修。</p>
+<ol class="steps">
+<li><span class="num">01</span><b>查规则</b><p>检查数字、素材重复和镜头时长。</p></li>
+<li><span class="num">02</span><b>看画面</b><p>将画面与台词一起交给视觉模型核验。</p></li>
+<li><span class="num">03</span><b>换素材</b><p>先找合适的候选，必要时重新检索。</p></li>
+<li><span class="num">04</span><b>再验证</b><p>复查换入画面，重新渲染并报告。</p></li>
+</ol>
+<h3>编辑手选的画面，自动返修不能覆盖</h3>
+<p>在全自动模式下，系统处理从文稿到出片的任务。在逐步确认模式下，编辑可在分镜、素材规划、选材、配音和渲染前质检五个节点接管。手选素材即使被判为不合适，也只提示风险。</p>
+<details><summary>7 轮审片意见怎样变成质检标准？</summary>
+<p>先按错误来源拆开处理。数据卡的数值用原稿核对，文字截断和乱码检查渲染后的画面。对行业空镜，视觉模型结合上下文判断相关性，评分不稳定时多次采样再取中位数。单镜最多定向重搜两次，每次会话最多六次，仍不合格时保留问题供编辑判断。</p></details>
+</div>
+</section>
+<section class="part" id="results">
+<div><div class="eyebrow">05 / DELIVERY</div><h2>交付与验证</h2><p>工作台交付和智能体内部测试分别记录。</p></div>
+<div class="body">
+<p>我完成了媒体客户财经视频工作台的 POC 交付。编辑可以从稿件生成带配音、字幕与图表的短片，也可以逐镜替换画面再导出。</p>
+<div class="rows">
+<div class="rule"><span class="num">A</span><strong>6 篇全部出片</strong><p>智能体内部验收中，6 篇真实稿件均无需人工操作即可导出可播放视频。测试衡量流程完成情况，未统计编辑采用率或正式播出率。</p></div>
+<div class="rule"><span class="num">B</span><strong>8 镜降至 1 镜</strong><p>单片专项工具测试中，一轮自动修复后仍有 1 镜缺少足够长的替代素材。系统将问题留给编辑复核。</p></div>
+<div class="rule"><span class="num">C</span><strong>约 5 分钟</strong><p>一次人为设置错配的测试中，指定问题镜头后，智能体完成重搜、替换、复验及重新出片。该耗时仅对应这次返修。</p></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer><div class="wrap row foot"><span>刘亚欣 · 财经视频生产智能体<br>脱敏项目回顾，数据来自开发期记录与内部测试。</span><a href="#top">回到顶部 ↑</a></div></footer>
+<script>
+const choose=(selector,apply)=>{
+  const buttons=Array.from(document.querySelectorAll(selector));
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+    buttons.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+    apply(index);
+  }));
+};
+const shots=document.querySelectorAll('.shot');
+choose('.board-nav button',i=>{
+  shots.forEach((shot,j)=>shot.hidden=i!==j);
+  document.getElementById('idx').textContent='SHOT 0'+(i+1)+' / 03';
+});
+const finding=document.getElementById('finding');
+const observations=[finding.textContent,
+'需要表达持续积累时，1.5 Pro 样片只呈现了少量硬币。2.0 样片中，手在塔顶继续加币，增长过程更清楚。建议为这类关键镜头保留高画质预算。',
+'两档 1080p 样片都能表现角色动作和背景反差，720p 样片出现了额外的服饰细节。若角色外观需要稳定，优先考虑均衡档。',
+'要求三道灯光依次亮起时，1.5 Pro 样片出现了数量或布局偏差。2.0 对数量和等距构图的还原更准确，适合有明确构图限制的镜头。'];
+choose('.scenes button',i=>finding.textContent=observations[i]);
+</script>
+</body>
+</html>
